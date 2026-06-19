@@ -1,0 +1,1156 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+css/
+  styles.css
+js/
+  game.js
+  generator.js
+  puzzles.js
+  storage.js
+generator.html
+index.html
+README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="css/styles.css">
+/* =========================================================
+   KOPPLA – delad stilmall (spel + generator)
+
+   Palett: kall, ljus pappersgrå bakgrund + djup grafit för
+   valda brickor. Fyra svårighetsfärger som bär information
+   (lätt -> klurig), inte dekoration.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap');
+
+:root{
+  --bg:        #eceef1;
+  --panel:     #ffffff;
+  --ink:       #1c2024;
+  --ink-soft:  #5b636c;
+  --tile:      #f3f4f6;
+  --tile-edge: #d7dade;
+  --select:    #2b3038;   /* vald bricka */
+  --line:      #dfe2e6;
+
+  /* Svårighetsfärger */
+  --lvl1: #f0c043;  /* Lätt   – amber  */
+  --lvl2: #6bbf73;  /* Medel  – grön   */
+  --lvl3: #5aa6e6;  /* Svår   – blå    */
+  --lvl4: #b187d6;  /* Klurig – lila   */
+
+  --radius: 12px;
+  --shadow: 0 1px 0 rgba(0,0,0,.04), 0 6px 18px rgba(20,24,30,.06);
+  --display: "Poppins", system-ui, -apple-system, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+body{
+  font-family:var(--body);
+  background: radial-gradient(120% 80% at 50% -10%, #f6f7f9 0%, var(--bg) 55%);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px 16px 56px;
+}
+
+/* ---------- Header / logga ---------- */
+header{ text-align:center; margin-bottom:20px; }
+.logo{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(34px,7vw,46px);
+  letter-spacing:-.02em;
+  line-height:1;
+  display:inline-flex;
+  gap:3px;
+  text-decoration:none;
+}
+.logo span:nth-child(1){ color:var(--lvl1); }
+.logo span:nth-child(2){ color:var(--lvl2); }
+.logo span:nth-child(3){ color:var(--lvl3); }
+.logo span:nth-child(4){ color:var(--lvl4); }
+.logo span:nth-child(n+5){ color:var(--ink); }
+
+.tagline{ margin-top:8px; color:var(--ink-soft); font-size:15px; }
+
+/* Liten navigering mellan spel och generator */
+.nav{ margin-top:14px; display:flex; gap:8px; justify-content:center; }
+.nav a{
+  font-family:var(--display); font-weight:700; font-size:13px;
+  text-decoration:none; color:var(--ink-soft);
+  border:1.5px solid var(--line); border-radius:999px; padding:7px 16px;
+  transition:background .12s ease, color .12s ease, border-color .12s ease;
+}
+.nav a:hover{ border-color:var(--ink); color:var(--ink); }
+.nav a.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* ---------- Spelbräde ---------- */
+.board{ width:min(560px,100%); }
+
+.picker-row{
+  display:flex; align-items:center; gap:10px; justify-content:center;
+  margin-bottom:16px; flex-wrap:wrap;
+}
+.picker-row label{ font-size:13px; color:var(--ink-soft); font-weight:600; }
+select{
+  font-family:var(--body); font-size:14px; font-weight:600;
+  border:1.5px solid var(--line); border-radius:10px; padding:8px 12px;
+  background:var(--panel); color:var(--ink); cursor:pointer; max-width:100%;
+}
+
+.solved{ display:flex; flex-direction:column; gap:8px; margin-bottom:8px; }
+.solved-row{
+  border-radius:var(--radius); padding:14px 16px; color:#22262b;
+  text-align:center; animation:pop .35s ease;
+}
+.solved-row .cat{
+  font-family:var(--display); font-weight:800; text-transform:uppercase;
+  letter-spacing:.04em; font-size:15px;
+}
+.solved-row .words{ font-weight:600; font-size:14px; margin-top:2px; opacity:.85; }
+
+.lvl1{ background:var(--lvl1); }
+.lvl2{ background:var(--lvl2); }
+.lvl3{ background:var(--lvl3); }
+.lvl4{ background:var(--lvl4); }
+
+.grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.tile{
+  aspect-ratio:1.55/1;
+  border:1px solid var(--tile-edge);
+  background:var(--tile); border-radius:var(--radius);
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:4px; cursor:pointer; user-select:none;
+  font-family:var(--display); font-weight:700;
+  font-size:clamp(11px,3.2vw,16px); letter-spacing:-.01em; color:var(--ink);
+  transition:transform .08s ease, background .12s ease, color .12s ease, border-color .12s ease;
+  box-shadow:var(--shadow);
+}
+.tile:hover{ transform:translateY(-1px); }
+.tile:active{ transform:scale(.96); }
+.tile.selected{ background:var(--select); color:#fff; border-color:var(--select); transform:scale(.96); }
+.tile.shake{ animation:shake .4s ease; }
+
+/* ---------- Liv + kontroller ---------- */
+.lives{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  margin:22px 0 18px; color:var(--ink-soft); font-size:14px; font-weight:600;
+}
+.dots{ display:flex; gap:7px; }
+.dot{ width:13px; height:13px; border-radius:50%; background:var(--select);
+  transition:transform .25s ease, background .25s ease; }
+.dot.spent{ background:var(--line); transform:scale(.8); }
+
+.controls{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+button{
+  font-family:var(--display); font-weight:700; font-size:15px;
+  border-radius:999px; border:1.5px solid var(--ink);
+  background:transparent; color:var(--ink); padding:11px 22px; cursor:pointer;
+  transition:background .12s ease, color .12s ease, opacity .12s ease, transform .08s ease;
+}
+button:hover{ background:var(--ink); color:#fff; }
+button:active{ transform:scale(.97); }
+button:disabled{ opacity:.35; cursor:default; pointer-events:none; }
+button.primary{ background:var(--ink); color:#fff; }
+button.primary:hover{ opacity:.85; }
+button.danger{ border-color:#d05a5a; color:#d05a5a; }
+button.danger:hover{ background:#d05a5a; color:#fff; }
+button.small{ font-size:13px; padding:8px 16px; }
+
+/* ---------- Avisering ---------- */
+.toast{
+  position:fixed; top:24px; left:50%;
+  transform:translateX(-50%) translateY(-20px);
+  background:var(--select); color:#fff; padding:11px 20px; border-radius:999px;
+  font-family:var(--display); font-weight:700; font-size:14px;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease; z-index:20;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+.toast.ok{ background:var(--lvl2); }
+.toast.bad{ background:#d05a5a; }
+
+/* ---------- Slutmodal ---------- */
+.overlay{
+  position:fixed; inset:0; background:rgba(20,24,30,.45);
+  display:none; align-items:center; justify-content:center; padding:20px; z-index:30;
+}
+.overlay.show{ display:flex; }
+.modal{
+  background:var(--panel); border-radius:18px; padding:30px 26px;
+  width:min(420px,100%); text-align:center; box-shadow:0 18px 50px rgba(20,24,30,.25);
+  animation:pop .3s ease;
+}
+.modal h2{ font-family:var(--display); font-weight:800; font-size:26px; margin-bottom:6px; }
+.modal p{ color:var(--ink-soft); margin-bottom:18px; }
+.mini-board{ display:flex; flex-direction:column; gap:6px; margin-bottom:20px; }
+.mini-row{ border-radius:8px; padding:8px; font-size:12px; font-weight:700; color:#22262b; }
+
+/* =========================================================
+   GENERATOR
+   ========================================================= */
+.gen-wrap{ width:min(620px,100%); }
+.gen-intro{ color:var(--ink-soft); font-size:14px; text-align:center; margin-bottom:22px; line-height:1.5; }
+.gen-intro code{ background:var(--line); padding:1px 6px; border-radius:5px; font-size:13px; }
+
+.field{ margin-bottom:16px; }
+.field > label{ display:block; font-family:var(--display); font-weight:700; font-size:14px; margin-bottom:6px; }
+input[type="text"]{
+  font-family:var(--body); font-size:15px; width:100%;
+  border:1.5px solid var(--line); border-radius:10px; padding:11px 13px;
+  background:var(--panel); color:var(--ink);
+}
+input[type="text"]:focus{ outline:none; border-color:var(--lvl3); }
+
+.group-card{
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:14px; padding:16px; margin-bottom:14px;
+  border-left:8px solid var(--line);
+}
+.group-card.g1{ border-left-color:var(--lvl1); }
+.group-card.g2{ border-left-color:var(--lvl2); }
+.group-card.g3{ border-left-color:var(--lvl3); }
+.group-card.g4{ border-left-color:var(--lvl4); }
+.group-head{
+  display:flex; align-items:center; gap:8px; margin-bottom:12px;
+  font-family:var(--display); font-weight:700; font-size:13px;
+  text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);
+}
+.swatch{ width:14px; height:14px; border-radius:4px; }
+.g1 .swatch{ background:var(--lvl1); } .g2 .swatch{ background:var(--lvl2); }
+.g3 .swatch{ background:var(--lvl3); } .g4 .swatch{ background:var(--lvl4); }
+.word-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+
+.gen-actions{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:8px 0 28px; }
+.gen-msg{ text-align:center; font-weight:600; font-size:14px; min-height:20px; margin-bottom:14px; }
+.gen-msg.ok{ color:#3a9b4a; } .gen-msg.bad{ color:#d05a5a; }
+
+.saved-list{ width:min(620px,100%); }
+.saved-list h3{ font-family:var(--display); font-weight:800; font-size:18px; margin-bottom:4px; }
+.saved-sub{ color:var(--ink-soft); font-size:13px; margin-bottom:14px; }
+.saved-item{
+  display:flex; align-items:center; gap:12px; justify-content:space-between;
+  background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:12px 14px; margin-bottom:8px;
+}
+.saved-item .info{ min-width:0; }
+.saved-item .name{ font-family:var(--display); font-weight:700; font-size:15px; }
+.saved-item .cats{ color:var(--ink-soft); font-size:12px; margin-top:2px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.saved-item .row-actions{ display:flex; gap:8px; flex-shrink:0; }
+.empty-note{ color:var(--ink-soft); font-size:14px; text-align:center; padding:18px;
+  border:1.5px dashed var(--line); border-radius:12px; }
+
+.io-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+
+/* ---------- Animationer ---------- */
+@keyframes pop{ 0%{ transform:scale(.94); opacity:0 } 100%{ transform:scale(1); opacity:1 } }
+@keyframes shake{
+  0%,100%{ transform:translateX(0) }
+  20%{ transform:translateX(-6px) } 40%{ transform:translateX(6px) }
+  60%{ transform:translateX(-4px) } 80%{ transform:translateX(4px) }
+}
+@media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+:focus-visible{ outline:3px solid var(--lvl3); outline-offset:2px; }
+</file>
+
+<file path="js/game.js">
+/* =============================================================
+   KOPPLA – spellogik
+   Beror på: puzzles.js (BUILTIN_PUZZLES) och storage.js (allaPussel)
+   ============================================================= */
+
+const MAX_FEL = 4;
+
+let pussellista = [];
+let pusselIndex = 0;
+let brickor = [];     // { ord, gruppId }
+let valda = [];       // valda ord
+let lösta = 0;
+let fel = 0;
+
+const gridEl    = document.getElementById("grid");
+const lostaEl   = document.getElementById("solved");
+const dotsEl    = document.getElementById("dots");
+const pickerEl  = document.getElementById("picker");
+const submitBtn = document.getElementById("submit");
+const deselBtn  = document.getElementById("deselect");
+const shuffleBtn= document.getElementById("shuffle");
+const toastEl   = document.getElementById("toast");
+const overlay   = document.getElementById("overlay");
+
+function blanda(a){
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function byggPicker(){
+  pickerEl.innerHTML = "";
+  pussellista.forEach((p, i) => {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = p.namn + (p.eget ? "  ★" : "");
+    pickerEl.appendChild(opt);
+  });
+  pickerEl.value = pusselIndex;
+}
+
+function startaPussel(){
+  const p = pussellista[pusselIndex];
+  brickor = [];
+  p.grupper.forEach((g, gi) => {
+    g.ord.forEach(ord => brickor.push({ ord, gruppId: gi }));
+  });
+  blanda(brickor);
+  valda = [];
+  lösta = 0;
+  fel = 0;
+  lostaEl.innerHTML = "";
+  overlay.classList.remove("show");
+  pickerEl.value = pusselIndex;
+  ritaDots();
+  ritaGrid();
+  uppdateraKnappar();
+}
+
+function ritaGrid(){
+  gridEl.innerHTML = "";
+  brickor.forEach(t => {
+    const el = document.createElement("button");
+    el.className = "tile";
+    el.textContent = t.ord;
+    if (valda.includes(t.ord)) el.classList.add("selected");
+    el.addEventListener("click", () => vaxla(t.ord));
+    gridEl.appendChild(el);
+  });
+}
+
+function vaxla(ord){
+  if (valda.includes(ord)){
+    valda = valda.filter(o => o !== ord);
+  } else if (valda.length < 4){
+    valda.push(ord);
+  }
+  ritaGrid();
+  uppdateraKnappar();
+}
+
+function uppdateraKnappar(){
+  submitBtn.disabled = valda.length !== 4;
+  deselBtn.disabled  = valda.length === 0;
+}
+
+function ritaDots(){
+  dotsEl.innerHTML = "";
+  for (let i = 0; i < MAX_FEL; i++){
+    const d = document.createElement("div");
+    d.className = "dot" + (i < fel ? " spent" : "");
+    dotsEl.appendChild(d);
+  }
+}
+
+function toast(msg, typ){
+  toastEl.textContent = msg;
+  toastEl.className = "toast show" + (typ ? " " + typ : "");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toastEl.classList.remove("show"), 1600);
+}
+
+function skickaIn(){
+  const ids = valda.map(ord => brickor.find(t => t.ord === ord).gruppId);
+  const allaLika = ids.every(id => id === ids[0]);
+
+  if (allaLika){
+    visaGrupp(ids[0]);
+  } else {
+    const antal = {};
+    ids.forEach(id => antal[id] = (antal[id] || 0) + 1);
+    const bäst = Math.max(...Object.values(antal));
+    fel++;
+    ritaDots();
+    skaka();
+    if (bäst === 3) toast("En bort!", "bad");
+    else toast("Inte riktigt – försök igen", "bad");
+    if (fel >= MAX_FEL) setTimeout(() => avsluta(false), 700);
+  }
+}
+
+function skaka(){
+  [...gridEl.children].forEach(el => {
+    if (valda.includes(el.textContent)) el.classList.add("shake");
+  });
+  setTimeout(() => {
+    [...gridEl.children].forEach(el => el.classList.remove("shake"));
+  }, 450);
+}
+
+function visaGrupp(gruppId){
+  const grupp = pussellista[pusselIndex].grupper[gruppId];
+  brickor = brickor.filter(t => t.gruppId !== gruppId);
+  valda = [];
+  lösta++;
+
+  const row = document.createElement("div");
+  row.className = "solved-row lvl" + (gruppId + 1);
+  row.innerHTML = `<div class="cat">${grupp.cat}</div>
+                   <div class="words">${grupp.ord.join("  ·  ")}</div>`;
+  lostaEl.appendChild(row);
+
+  ritaGrid();
+  uppdateraKnappar();
+  toast("Rätt!", "ok");
+
+  if (lösta === 4) setTimeout(() => avsluta(true), 500);
+}
+
+function avsluta(vann){
+  document.getElementById("modal-title").textContent =
+    vann ? "Snyggt löst!" : "Det tog slut på försök";
+  document.getElementById("modal-sub").textContent =
+    vann ? "Du hittade alla fyra grupperna." : "Här var grupperna:";
+
+  const mini = document.getElementById("mini-board");
+  mini.innerHTML = "";
+  pussellista[pusselIndex].grupper.forEach((g, gi) => {
+    const r = document.createElement("div");
+    r.className = "mini-row lvl" + (gi + 1);
+    r.textContent = g.cat + ": " + g.ord.join(", ");
+    mini.appendChild(r);
+  });
+
+  const nextBtn = document.getElementById("next");
+  nextBtn.textContent =
+    (pusselIndex + 1 < pussellista.length) ? "Nästa pussel" : "Börja om";
+  overlay.classList.add("show");
+}
+
+/* ---------- Knappar ---------- */
+submitBtn.addEventListener("click", skickaIn);
+deselBtn.addEventListener("click", () => { valda = []; ritaGrid(); uppdateraKnappar(); });
+shuffleBtn.addEventListener("click", () => { blanda(brickor); ritaGrid(); });
+pickerEl.addEventListener("change", () => {
+  pusselIndex = parseInt(pickerEl.value, 10);
+  startaPussel();
+});
+document.getElementById("next").addEventListener("click", () => {
+  pusselIndex = (pusselIndex + 1) % pussellista.length;
+  startaPussel();
+});
+
+/* ---------- Igång ---------- */
+pussellista = allaPussel();
+
+// Öppna ett visst pussel om ?p=INDEX finns i adressen (från generatorn)
+const params = new URLSearchParams(window.location.search);
+const valt = parseInt(params.get("p"), 10);
+if (!isNaN(valt) && valt >= 0 && valt < pussellista.length){
+  pusselIndex = valt;
+}
+
+byggPicker();
+startaPussel();
+</file>
+
+<file path="js/generator.js">
+/* =============================================================
+   KOPPLA – pusselgenerator
+   Beror på: storage.js
+   ============================================================= */
+
+const FÄRGNAMN = ["Gul (lätt)", "Grön (medel)", "Blå (svår)", "Lila (klurig)"];
+
+const formEl   = document.getElementById("gen-form");
+const msgEl    = document.getElementById("gen-msg");
+const namnEl   = document.getElementById("p-namn");
+const sparaBtn = document.getElementById("spara");
+const rensaBtn = document.getElementById("rensa");
+const listaEl  = document.getElementById("saved");
+const exportBtn= document.getElementById("export");
+const importBtn= document.getElementById("import-knapp");
+const importInp= document.getElementById("import-fil");
+
+/* Bygg de fyra gruppkorten med kategori-fält + fyra ordfält */
+function byggForm(){
+  formEl.innerHTML = "";
+  for (let g = 0; g < 4; g++){
+    const card = document.createElement("div");
+    card.className = "group-card g" + (g + 1);
+    card.innerHTML = `
+      <div class="group-head"><span class="swatch"></span>${FÄRGNAMN[g]}</div>
+      <div class="field">
+        <input type="text" data-cat="${g}" placeholder="Ledtråd, t.ex. FIKABRÖD eller ___ + KAKA">
+      </div>
+      <div class="word-grid">
+        ${[0,1,2,3].map(w =>
+          `<input type="text" data-grp="${g}" data-ord="${w}" placeholder="Ord ${w + 1}">`
+        ).join("")}
+      </div>`;
+    formEl.appendChild(card);
+  }
+}
+
+/* Läs av formuläret till ett pusselobjekt */
+function lasForm(){
+  const grupper = [];
+  for (let g = 0; g < 4; g++){
+    const cat = document.querySelector(`input[data-cat="${g}"]`).value.trim();
+    const ord = [0,1,2,3].map(w =>
+      document.querySelector(`input[data-grp="${g}"][data-ord="${w}"]`).value.trim()
+    );
+    grupper.push({ cat, ord });
+  }
+  return { namn: namnEl.value.trim(), grupper };
+}
+
+/* Validera: alla fält ifyllda + inga dubbletter bland de 16 orden */
+function validera(p){
+  const fel = [];
+  if (!p.namn) fel.push("Ge pusslet ett namn.");
+
+  const alla = [];
+  p.grupper.forEach((g, i) => {
+    if (!g.cat) fel.push(`Grupp ${i + 1} saknar ledtråd.`);
+    g.ord.forEach((o, j) => {
+      if (!o) fel.push(`Grupp ${i + 1}, ord ${j + 1} är tomt.`);
+      else alla.push(o.toLowerCase());
+    });
+  });
+
+  const set = new Set(alla);
+  if (alla.length === 16 && set.size < 16){
+    fel.push("Två ord är likadana – alla 16 ord måste vara unika.");
+  }
+  return fel;
+}
+
+function visaMsg(text, typ){
+  msgEl.textContent = text;
+  msgEl.className = "gen-msg" + (typ ? " " + typ : "");
+}
+
+function spara(){
+  const p = lasForm();
+  const fel = validera(p);
+  if (fel.length){
+    visaMsg(fel[0], "bad");
+    return;
+  }
+  const iLocalStorage = laggTillEget(p);
+  byggForm();
+  namnEl.value = "";
+  visaMsg(
+    iLocalStorage
+      ? `"${p.namn}" sparades och finns nu i spelet.`
+      : `"${p.namn}" sparades för den här sessionen. (Webbläsaren tillåter inte permanent lagring – använd Exportera för att behålla pusslet.)`,
+    "ok"
+  );
+  ritaLista();
+}
+
+function ritaLista(){
+  const egna = laddaEgna();
+  listaEl.innerHTML = "";
+  if (!egna.length){
+    listaEl.innerHTML = `<div class="empty-note">Du har inga egna pussel än. Bygg ett ovan så dyker det upp här – och i spelet.</div>`;
+    return;
+  }
+  egna.forEach((p, i) => {
+    const item = document.createElement("div");
+    item.className = "saved-item";
+    const cats = p.grupper.map(g => g.cat).join(" · ");
+    item.innerHTML = `
+      <div class="info">
+        <div class="name">${p.namn || "Eget pussel #" + (i + 1)}</div>
+        <div class="cats">${cats}</div>
+      </div>
+      <div class="row-actions">
+        <button class="small" data-spela="${i}">Spela</button>
+        <button class="small danger" data-bort="${i}">Ta bort</button>
+      </div>`;
+    listaEl.appendChild(item);
+  });
+
+  listaEl.querySelectorAll("[data-bort]").forEach(b => {
+    b.addEventListener("click", () => {
+      taBortEget(parseInt(b.dataset.bort, 10));
+      ritaLista();
+      visaMsg("Pusslet togs bort.", "ok");
+    });
+  });
+  listaEl.querySelectorAll("[data-spela]").forEach(b => {
+    b.addEventListener("click", () => {
+      // Egna pussel ligger efter de inbyggda i spelets lista
+      const index = BUILTIN_PUZZLES.length + parseInt(b.dataset.spela, 10);
+      window.location.href = "index.html?p=" + index;
+    });
+  });
+}
+
+/* ---------- Knappar ---------- */
+sparaBtn.addEventListener("click", spara);
+rensaBtn.addEventListener("click", () => { byggForm(); namnEl.value = ""; visaMsg("", ""); });
+exportBtn.addEventListener("click", exporteraEgna);
+importBtn.addEventListener("click", () => importInp.click());
+importInp.addEventListener("change", () => {
+  const file = importInp.files[0];
+  if (!file) return;
+  importeraEgna(file, (err, antal) => {
+    if (err) visaMsg("Kunde inte läsa filen – är det en giltig koppla-pussel.json?", "bad");
+    else { visaMsg(`Importerade ${antal} pussel.`, "ok"); ritaLista(); }
+    importInp.value = "";
+  });
+});
+
+/* ---------- Igång ---------- */
+byggForm();
+ritaLista();
+</file>
+
+<file path="js/puzzles.js">
+/* =============================================================
+   KOPPLA – inbyggd pusselbank
+   -------------------------------------------------------------
+   Varje pussel har fyra grupper. Gruppernas ORDNING styr färg
+   och svårighet:  index 0 = gul (lätt) ... index 3 = lila (klurig).
+   "cat" = ledtråden som visas när gruppen är löst.
+   "ord" = de fyra orden i gruppen.
+
+   Vill du lägga till fler permanenta pussel? Skriv in dem här.
+   Vill du bygga egna i webbläsaren? Använd generator.html –
+   de sparas separat och blandas in i spelet automatiskt.
+   ============================================================= */
+
+const BUILTIN_PUZZLES = [
+  {
+    namn: "Pussel #1",
+    grupper: [
+      { cat: "FIKABRÖD",        ord: ["Kanelbulle", "Wienerbröd", "Mazarin", "Semla"] },
+      { cat: "BILMÄRKEN",       ord: ["Volvo", "Saab", "Toyota", "Renault"] },
+      { cat: "SVENSKA SJÖAR",   ord: ["Vänern", "Vättern", "Mälaren", "Siljan"] },
+      { cat: "___ + KAKA",      ord: ["Choklad", "Socker", "Kola", "Mjuk"] }
+    ]
+  },
+  {
+    namn: "Pussel #2",
+    grupper: [
+      { cat: "HUSDJUR",         ord: ["Hund", "Katt", "Hamster", "Marsvin"] },
+      { cat: "VÄDER",           ord: ["Regn", "Dimma", "Hagel", "Åska"] },
+      { cat: "SVENSKA STÄDER",  ord: ["Malmö", "Lund", "Uppsala", "Örebro"] },
+      { cat: "___ + BOLL",      ord: ["Fot", "Hand", "Snö", "Golf"] }
+    ]
+  },
+  {
+    namn: "Pussel #3",
+    grupper: [
+      { cat: "SORTERS BRÖD",    ord: ["Limpa", "Fralla", "Bagel", "Baguette"] },
+      { cat: "KRYDDOR",         ord: ["Kanel", "Saffran", "Vanilj", "Muskot"] },
+      { cat: "VERKTYG",         ord: ["Hammare", "Tång", "Skruvmejsel", "Vattenpass"] },
+      { cat: "___ + KORG",      ord: ["Bröd", "Tvätt", "Frukt", "Blom"] }
+    ]
+  },
+  {
+    namn: "Pussel #4",
+    grupper: [
+      { cat: "SVENSKA LANDSKAP",     ord: ["Skåne", "Dalarna", "Halland", "Värmland"] },
+      { cat: "NORDISKA HUVUDSTÄDER", ord: ["Oslo", "Helsingfors", "Köpenhamn", "Reykjavik"] },
+      { cat: "EUROPEISKA FLODER",    ord: ["Donau", "Rhen", "Seine", "Volga"] },
+      { cat: "___ + LAND",           ord: ["Fin", "Is", "Ut", "In"] }
+    ]
+  },
+  {
+    namn: "Pussel #5",
+    grupper: [
+      { cat: "INSEKTER",   ord: ["Myra", "Geting", "Mygga", "Fjäril"] },
+      { cat: "FISKAR",     ord: ["Lax", "Torsk", "Gädda", "Abborre"] },
+      { cat: "ROVDJUR",    ord: ["Björn", "Varg", "Lo", "Järv"] },
+      { cat: "FÅGLAR",     ord: ["Mes", "Trana", "Falk", "Korp"] }
+    ]
+  },
+  {
+    namn: "Pussel #6",
+    grupper: [
+      { cat: "BOLLSPORTER",        ord: ["Tennis", "Innebandy", "Basket", "Pingis"] },
+      { cat: "KAMPSPORTER",        ord: ["Boxning", "Judo", "Brottning", "Karate"] },
+      { cat: "VINTERSPORTER",      ord: ["Skidor", "Skridsko", "Curling", "Backhoppning"] },
+      { cat: "FRILUFTSAKTIVITETER",ord: ["Vandring", "Paddling", "Klättring", "Cykling"] }
+    ]
+  },
+  {
+    namn: "Pussel #7",
+    grupper: [
+      { cat: "INSTRUMENT",   ord: ["Piano", "Gitarr", "Fiol", "Trumpet"] },
+      { cat: "MUSIKGENRER",  ord: ["Jazz", "Rock", "Pop", "Reggae"] },
+      { cat: "DANSER",       ord: ["Vals", "Tango", "Foxtrot", "Salsa"] },
+      { cat: "SÅNGRÖSTER",   ord: ["Sopran", "Alt", "Tenor", "Bas"] }
+    ]
+  },
+  {
+    namn: "Pussel #8",
+    grupper: [
+      { cat: "KROPPSDELAR",  ord: ["Armbåge", "Knä", "Axel", "Häl"] },
+      { cat: "ANSIKTSDRAG",  ord: ["Näsa", "Haka", "Kind", "Ögonbryn"] },
+      { cat: "INRE ORGAN",   ord: ["Hjärta", "Lever", "Lunga", "Njure"] },
+      { cat: "SINNEN",       ord: ["Syn", "Hörsel", "Smak", "Lukt"] }
+    ]
+  },
+  {
+    namn: "Pussel #9",
+    grupper: [
+      { cat: "TYPISKT RÖTT",  ord: ["Brandbil", "Tomat", "Jordgubbe", "Stoppskylt"] },
+      { cat: "TYPISKT GULT",  ord: ["Banan", "Sol", "Citron", "Smör"] },
+      { cat: "TYPISKT GRÖNT", ord: ["Gräs", "Groda", "Ärta", "Gurka"] },
+      { cat: "TYPISKT VITT",  ord: ["Snö", "Mjölk", "Moln", "Svan"] }
+    ]
+  },
+  {
+    namn: "Pussel #10",
+    grupper: [
+      { cat: "VECKODAGAR",  ord: ["Måndag", "Onsdag", "Torsdag", "Lördag"] },
+      { cat: "ÅRSTIDER",    ord: ["Vår", "Sommar", "Höst", "Vinter"] },
+      { cat: "MÅNADER",     ord: ["Januari", "Februari", "Augusti", "November"] },
+      { cat: "PLANETER",    ord: ["Mars", "Venus", "Jupiter", "Saturnus"] }
+    ]
+  },
+  {
+    namn: "Pussel #11",
+    grupper: [
+      { cat: "ITALIENSKA RÄTTER",   ord: ["Pizza", "Pasta", "Risotto", "Lasagne"] },
+      { cat: "SVENSK HUSMANSKOST",  ord: ["Köttbullar", "Pyttipanna", "Raggmunk", "Ärtsoppa"] },
+      { cat: "SOPPOR",              ord: ["Buljong", "Gazpacho", "Minestrone", "Nässelsoppa"] },
+      { cat: "___ + SÅS",           ord: ["Vit", "Brun", "Tomat", "Grädde"] }
+    ]
+  },
+  {
+    namn: "Pussel #12",
+    grupper: [
+      { cat: "BLOMMOR",  ord: ["Ros", "Tulpan", "Vallmo", "Pion"] },
+      { cat: "TRÄD",     ord: ["Ek", "Björk", "Tall", "Lönn"] },
+      { cat: "SVAMPAR",  ord: ["Kantarell", "Champinjon", "Karljohan", "Murkla"] },
+      { cat: "___ + SKOG", ord: ["Ur", "Regn", "Löv", "Gran"] }
+    ]
+  },
+  {
+    namn: "Pussel #13",
+    grupper: [
+      { cat: "PLAGG",        ord: ["Tröja", "Byxor", "Kjol", "Klänning"] },
+      { cat: "SKOR",         ord: ["Sneakers", "Sandaler", "Stövlar", "Tofflor"] },
+      { cat: "ACCESSOARER",  ord: ["Halsduk", "Vante", "Bälte", "Slips"] },
+      { cat: "TYGER",        ord: ["Bomull", "Siden", "Linne", "Ull"] }
+    ]
+  },
+  {
+    namn: "Pussel #14",
+    grupper: [
+      { cat: "SKOLÄMNEN",       ord: ["Matte", "Biologi", "Historia", "Engelska"] },
+      { cat: "I PENNFODRALET",  ord: ["Penna", "Suddgummi", "Linjal", "Sax"] },
+      { cat: "MATEMATIKORD",    ord: ["Addition", "Bråk", "Vinkel", "Kvadrat"] },
+      { cat: "___ + BOK",       ord: ["Kok", "Ord", "Dag", "Sång"] }
+    ]
+  },
+  {
+    namn: "Pussel #15",
+    grupper: [
+      { cat: "RUM I ETT HUS",   ord: ["Kök", "Badrum", "Vardagsrum", "Sovrum"] },
+      { cat: "MÖBLER",          ord: ["Soffa", "Stol", "Bord", "Säng"] },
+      { cat: "KÖKSMASKINER",    ord: ["Spis", "Ugn", "Diskmaskin", "Mikro"] },
+      { cat: "___ + LAMPA",     ord: ["Tak", "Golv", "Vägg", "Fick"] }
+    ]
+  },
+  {
+    namn: "Pussel #16",
+    grupper: [
+      { cat: "YRKEN",        ord: ["Läkare", "Lärare", "Snickare", "Bagare"] },
+      { cat: "VALUTOR",      ord: ["Krona", "Euro", "Dollar", "Pund"] },
+      { cat: "PÅ ETT KONTOR",ord: ["Skrivbord", "Dator", "Skrivare", "Tangentbord"] },
+      { cat: "___ + KORT",   ord: ["Bank", "Spel", "Vy", "Jul"] }
+    ]
+  },
+  {
+    namn: "Pussel #17",
+    grupper: [
+      { cat: "FORDON",      ord: ["Bil", "Buss", "Tåg", "Cykel"] },
+      { cat: "BÅTAR",       ord: ["Segelbåt", "Kanot", "Färja", "Kajak"] },
+      { cat: "FLYGANDE",    ord: ["Flygplan", "Helikopter", "Ballong", "Drake"] },
+      { cat: "___ + STATION", ord: ["Bensin", "Brand", "Polis", "Rymd"] }
+    ]
+  },
+  {
+    namn: "Pussel #18",
+    grupper: [
+      { cat: "KUNGLIGHETER",   ord: ["Kung", "Drottning", "Prins", "Prinsessa"] },
+      { cat: "SAGOVÄSEN",      ord: ["Troll", "Tomte", "Älva", "Jätte"] },
+      { cat: "I EN SAGOBORG",  ord: ["Torn", "Vallgrav", "Tinnar", "Vindbrygga"] },
+      { cat: "ÄVENTYRSROLLER", ord: ["Riddare", "Häxa", "Drake", "Trollkarl"] }
+    ]
+  },
+  {
+    namn: "Pussel #19",
+    grupper: [
+      { cat: "KÄNSLOR",          ord: ["Glädje", "Sorg", "Ilska", "Avund"] },
+      { cat: "POSITIVA OMDÖMEN", ord: ["Härlig", "Underbar", "Lysande", "Toppen"] },
+      { cat: "ATT SKRATTA",      ord: ["Fnissa", "Gapskratta", "Småle", "Flina"] },
+      { cat: "ORD FÖR ARG",      ord: ["Förbannad", "Irriterad", "Rasande", "Sur"] }
+    ]
+  },
+  {
+    namn: "Pussel #20",
+    grupper: [
+      { cat: "SÄLLSKAPSSPEL",  ord: ["Schack", "Monopol", "Yatzy", "Backgammon"] },
+      { cat: "KORTSPEL",       ord: ["Poker", "Vira", "Kasino", "Bridge"] },
+      { cat: "UTELEKAR",       ord: ["Kurragömma", "Datten", "Tafatt", "Hopprep"] },
+      { cat: "___ + SPEL",     ord: ["Data", "TV", "Bräd", "Skåde"] }
+    ]
+  },
+  {
+    namn: "Pussel #21",
+    grupper: [
+      { cat: "VATTENDRAG",   ord: ["Flod", "Bäck", "Å", "Älv"] },
+      { cat: "HAVSDJUR",     ord: ["Haj", "Val", "Bläckfisk", "Säl"] },
+      { cat: "VID STRANDEN", ord: ["Sand", "Snäcka", "Solstol", "Parasoll"] },
+      { cat: "___ + BAD",    ord: ["Sol", "Skum", "Bubbel", "Ång"] }
+    ]
+  },
+  {
+    namn: "Pussel #22",
+    grupper: [
+      { cat: "JULSAKER",     ord: ["Tomte", "Gran", "Ljusstake", "Pepparkaka"] },
+      { cat: "PÅ MIDSOMMAR", ord: ["Majstång", "Krans", "Sillbricka", "Snaps"] },
+      { cat: "HÖGTIDER",     ord: ["Pingst", "Lucia", "Trettondedag", "Allhelgona"] },
+      { cat: "___ + AFTON",  ord: ["Jul", "Nyår", "Påsk", "Midsommar"] }
+    ]
+  }
+];
+</file>
+
+<file path="js/storage.js">
+/* =============================================================
+   KOPPLA – lagring av egna pussel
+   -------------------------------------------------------------
+   Egna pussel sparas i webbläsarens localStorage på din dator.
+   De försvinner alltså om du tömmer webbläsardatan eller byter
+   dator/webbläsare. Använd Exportera/Importera för att säkerhets-
+   kopiera eller flytta dina pussel mellan datorer.
+   ============================================================= */
+
+const STORAGE_KEY = "koppla_egna_pussel_v1";
+
+/* localStorage kan vara avstängt (t.ex. privat läge eller vissa
+   file://-lägen). Då faller vi tillbaka på minnet under sessionen. */
+let minnesfallback = [];
+
+function harLocalStorage(){
+  try {
+    const t = "__koppla_test__";
+    localStorage.setItem(t, "1");
+    localStorage.removeItem(t);
+    return true;
+  } catch (e){
+    return false;
+  }
+}
+
+function laddaEgna(){
+  if (!harLocalStorage()) return [...minnesfallback];
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e){
+    console.warn("Kunde inte läsa sparade pussel:", e);
+    return [];
+  }
+}
+
+function sparaEgna(lista){
+  if (!harLocalStorage()){
+    minnesfallback = [...lista];
+    return false; // sparades bara i minnet
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    return true;
+  } catch (e){
+    console.warn("Kunde inte spara pussel:", e);
+    return false;
+  }
+}
+
+function laggTillEget(pussel){
+  const lista = laddaEgna();
+  lista.push(pussel);
+  return sparaEgna(lista);
+}
+
+function taBortEget(index){
+  const lista = laddaEgna();
+  lista.splice(index, 1);
+  return sparaEgna(lista);
+}
+
+/* Alla pussel = inbyggda + egna (egna får en flagga och visningsnamn) */
+function allaPussel(){
+  const egna = laddaEgna().map((p, i) => ({
+    ...p,
+    namn: p.namn || ("Eget pussel #" + (i + 1)),
+    eget: true
+  }));
+  return [...BUILTIN_PUZZLES, ...egna];
+}
+
+/* ---------- Export / import som JSON-fil ---------- */
+function exporteraEgna(){
+  const data = JSON.stringify(laddaEgna(), null, 2);
+  const blob = new Blob([data], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "koppla-pussel.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* Returnerar antal importerade pussel via callback */
+function importeraEgna(file, klar){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const inkommande = JSON.parse(reader.result);
+      if (!Array.isArray(inkommande)) throw new Error("Fel format");
+      const giltiga = inkommande.filter(giltigtPussel);
+      const lista = laddaEgna().concat(giltiga);
+      sparaEgna(lista);
+      klar(null, giltiga.length);
+    } catch (e){
+      klar(e, 0);
+    }
+  };
+  reader.onerror = () => klar(reader.error, 0);
+  reader.readAsText(file);
+}
+
+/* Enkel validering så vi inte sparar trasiga pussel */
+function giltigtPussel(p){
+  return p && Array.isArray(p.grupper) && p.grupper.length === 4 &&
+    p.grupper.every(g => g && typeof g.cat === "string" &&
+      Array.isArray(g.ord) && g.ord.length === 4 &&
+      g.ord.every(o => typeof o === "string" && o.trim().length > 0));
+}
+</file>
+
+<file path="generator.html">
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koppla – bygg eget pussel</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html"><span>K</span><span>o</span><span>p</span><span>p</span><span>l</span><span>a</span></a>
+  <div class="tagline">Bygg ett eget pussel</div>
+  <nav class="nav">
+    <a href="index.html">Spela</a>
+    <a href="generator.html" class="active">Bygg eget</a>
+  </nav>
+</header>
+
+<main class="gen-wrap">
+  <p class="gen-intro">
+    Fyll i fyra grupper med fyra ord var. Ordningen styr svårighet och färg:
+    <strong>gul</strong> är lättast, <strong>lila</strong> klurigast.
+    Ledtråden kan vara en kategori (<code>FIKABRÖD</code>) eller en ordlek
+    (<code>___ + KAKA</code>). Alla 16 ord måste vara olika.
+  </p>
+
+  <div class="field">
+    <label for="p-namn">Pusslets namn</label>
+    <input type="text" id="p-namn" placeholder="T.ex. Mitt fredagspussel">
+  </div>
+
+  <div id="gen-form"></div>
+
+  <div class="gen-msg" id="gen-msg"></div>
+
+  <div class="gen-actions">
+    <button id="rensa">Rensa</button>
+    <button id="spara" class="primary">Spara pusslet</button>
+  </div>
+</main>
+
+<section class="saved-list">
+  <h3>Dina egna pussel</h3>
+  <p class="saved-sub">Sparas i den här webbläsaren och dyker upp i spelets pussellista (märkta med ★).</p>
+  <div id="saved"></div>
+
+  <div class="io-row">
+    <button id="export" class="small">Exportera till fil</button>
+    <button id="import-knapp" class="small">Importera från fil</button>
+    <input type="file" id="import-fil" accept="application/json" hidden>
+  </div>
+</section>
+
+<!-- Ordningen spelar roll: data -> lagring -> generator -->
+<script src="js/puzzles.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/generator.js"></script>
+</body>
+</html>
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koppla – svenskt ordpussel</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html"><span>K</span><span>o</span><span>p</span><span>p</span><span>l</span><span>a</span></a>
+  <div class="tagline">Hitta de fyra grupperna om fyra ord</div>
+  <nav class="nav">
+    <a href="index.html" class="active">Spela</a>
+    <a href="generator.html">Bygg eget</a>
+  </nav>
+</header>
+
+<main class="board">
+  <div class="picker-row">
+    <label for="picker">Pussel:</label>
+    <select id="picker"></select>
+  </div>
+
+  <div class="solved" id="solved"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="lives">
+    <span>Försök kvar</span>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="controls">
+    <button id="shuffle">Blanda</button>
+    <button id="deselect" disabled>Avmarkera</button>
+    <button id="submit" class="primary" disabled>Skicka in</button>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modal-title"></h2>
+    <p id="modal-sub"></p>
+    <div class="mini-board" id="mini-board"></div>
+    <div class="controls">
+      <button id="next" class="primary">Nästa pussel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ordningen spelar roll: data -> lagring -> spel -->
+<script src="js/puzzles.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
+</file>
+
+<file path="README.md">
+# Koppla – svenskt ordpussel
+
+En svensk version av grupperingspusslet (à la NYT Connections). Hitta de fyra
+dolda grupperna om fyra ord. Du har fyra försök.
+
+## Kom igång
+Öppna **`index.html`** i en webbläsare. Inget annat behövs – allt körs lokalt.
+
+## Filer
+```
+koppla/
+├── index.html        Spelet
+├── generator.html    Bygg egna pussel
+├── css/
+│   └── styles.css     All stil (delas av båda sidorna)
+└── js/
+    ├── puzzles.js      22 inbyggda pussel – lägg gärna till fler här
+    ├── storage.js      Sparar egna pussel + export/import
+    ├── game.js         Spellogiken
+    └── generator.js    Generatorns logik
+```
+
+## Lägga till pussel
+- **Permanent:** skriv in nya pussel i `js/puzzles.js` (följ mallen, fyra grupper
+  med fyra ord). Gruppernas ordning styr färg/svårighet: först = gul (lätt),
+  sist = lila (klurig).
+- **I webbläsaren:** öppna `generator.html`, fyll i och spara. Egna pussel
+  sparas i webbläsaren och dyker upp i spelet (märkta med ★).
+
+## Spara, säkerhetskopiera, dela
+Egna pussel ligger i webbläsarens localStorage – alltså per dator och webbläsare.
+Använd **Exportera till fil** för att spara en `koppla-pussel.json`, och
+**Importera från fil** för att läsa in den på en annan dator eller dela med någon.
+
+## Designa bra fällor
+Det som gör pusslet kul är överlapp: ett ord som *verkar* höra till en grupp men
+hör till en annan. T.ex. i pussel 1 drar *Choklad, Socker, Kola* tanken mot fika,
+men hör egentligen till "___ + KAKA".
+</file>
+
+</files>

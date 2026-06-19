@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koppla – bygg eget pussel</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html"><span>K</span><span>o</span><span>p</span><span>p</span><span>l</span><span>a</span></a>
+  <div class="tagline">Bygg ett eget pussel</div>
+  <nav class="nav">
+    <a href="index.html">Spela</a>
+    <a href="generator.html" class="active">Bygg eget</a>
+  </nav>
+</header>
+
+<main class="gen-wrap">
+  <p class="gen-intro">
+    Fyll i fyra grupper med fyra ord var. Ordningen styr svårighet och färg:
+    <strong>gul</strong> är lättast, <strong>lila</strong> klurigast.
+    Ledtråden kan vara en kategori (<code>FIKABRÖD</code>) eller en ordlek
+    (<code>___ + KAKA</code>). Alla 16 ord måste vara olika.
+  </p>
+
+  <div class="field">
+    <label for="p-namn">Pusslets namn</label>
+    <input type="text" id="p-namn" placeholder="T.ex. Mitt fredagspussel">
+  </div>
+
+  <div id="gen-form"></div>
+
+  <div class="gen-msg" id="gen-msg"></div>
+
+  <div class="gen-actions">
+    <button id="rensa">Rensa</button>
+    <button id="spara" class="primary">Spara pusslet</button>
+  </div>
+</main>
+
+<section class="saved-list">
+  <h3>Dina egna pussel</h3>
+  <p class="saved-sub">Sparas i den här webbläsaren och dyker upp i spelets pussellista (märkta med ★).</p>
+  <div id="saved"></div>
+
+  <div class="io-row">
+    <button id="export" class="small">Exportera till fil</button>
+    <button id="import-knapp" class="small">Importera från fil</button>
+    <input type="file" id="import-fil" accept="application/json" hidden>
+  </div>
+</section>
+
+<!-- Ordningen spelar roll: data -> lagring -> generator -->
+<script src="js/puzzles.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/generator.js"></script>
+</body>
+</html>

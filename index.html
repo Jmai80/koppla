@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koppla – svenskt ordpussel</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html"><span>K</span><span>o</span><span>p</span><span>p</span><span>l</span><span>a</span></a>
+  <div class="tagline">Hitta de fyra grupperna om fyra ord</div>
+  <nav class="nav">
+    <a href="index.html" class="active">Spela</a>
+    <a href="generator.html">Bygg eget</a>
+  </nav>
+</header>
+
+<main class="board">
+  <div class="picker-row">
+    <label for="picker">Pussel:</label>
+    <select id="picker"></select>
+  </div>
+
+  <div class="solved" id="solved"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="lives">
+    <span>Försök kvar</span>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="controls">
+    <button id="shuffle">Blanda</button>
+    <button id="deselect" disabled>Avmarkera</button>
+    <button id="submit" class="primary" disabled>Skicka in</button>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modal-title"></h2>
+    <p id="modal-sub"></p>
+    <div class="mini-board" id="mini-board"></div>
+    <div class="controls">
+      <button id="next" class="primary">Nästa pussel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ordningen spelar roll: data -> lagring -> spel -->
+<script src="js/puzzles.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

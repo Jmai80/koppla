@@ -1,0 +1,244 @@
+/* =========================================================
+   KOPPLA – delad stilmall (spel + generator)
+
+   Palett: kall, ljus pappersgrå bakgrund + djup grafit för
+   valda brickor. Fyra svårighetsfärger som bär information
+   (lätt -> klurig), inte dekoration.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap');
+
+:root{
+  --bg:        #eceef1;
+  --panel:     #ffffff;
+  --ink:       #1c2024;
+  --ink-soft:  #5b636c;
+  --tile:      #f3f4f6;
+  --tile-edge: #d7dade;
+  --select:    #2b3038;   /* vald bricka */
+  --line:      #dfe2e6;
+
+  /* Svårighetsfärger */
+  --lvl1: #f0c043;  /* Lätt   – amber  */
+  --lvl2: #6bbf73;  /* Medel  – grön   */
+  --lvl3: #5aa6e6;  /* Svår   – blå    */
+  --lvl4: #b187d6;  /* Klurig – lila   */
+
+  --radius: 12px;
+  --shadow: 0 1px 0 rgba(0,0,0,.04), 0 6px 18px rgba(20,24,30,.06);
+  --display: "Poppins", system-ui, -apple-system, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+body{
+  font-family:var(--body);
+  background: radial-gradient(120% 80% at 50% -10%, #f6f7f9 0%, var(--bg) 55%);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px 16px 56px;
+}
+
+/* ---------- Header / logga ---------- */
+header{ text-align:center; margin-bottom:20px; }
+.logo{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(34px,7vw,46px);
+  letter-spacing:-.02em;
+  line-height:1;
+  display:inline-flex;
+  gap:3px;
+  text-decoration:none;
+}
+.logo span:nth-child(1){ color:var(--lvl1); }
+.logo span:nth-child(2){ color:var(--lvl2); }
+.logo span:nth-child(3){ color:var(--lvl3); }
+.logo span:nth-child(4){ color:var(--lvl4); }
+.logo span:nth-child(n+5){ color:var(--ink); }
+
+.tagline{ margin-top:8px; color:var(--ink-soft); font-size:15px; }
+
+/* Liten navigering mellan spel och generator */
+.nav{ margin-top:14px; display:flex; gap:8px; justify-content:center; }
+.nav a{
+  font-family:var(--display); font-weight:700; font-size:13px;
+  text-decoration:none; color:var(--ink-soft);
+  border:1.5px solid var(--line); border-radius:999px; padding:7px 16px;
+  transition:background .12s ease, color .12s ease, border-color .12s ease;
+}
+.nav a:hover{ border-color:var(--ink); color:var(--ink); }
+.nav a.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* ---------- Spelbräde ---------- */
+.board{ width:min(560px,100%); }
+
+.picker-row{
+  display:flex; align-items:center; gap:10px; justify-content:center;
+  margin-bottom:16px; flex-wrap:wrap;
+}
+.picker-row label{ font-size:13px; color:var(--ink-soft); font-weight:600; }
+select{
+  font-family:var(--body); font-size:14px; font-weight:600;
+  border:1.5px solid var(--line); border-radius:10px; padding:8px 12px;
+  background:var(--panel); color:var(--ink); cursor:pointer; max-width:100%;
+}
+
+.solved{ display:flex; flex-direction:column; gap:8px; margin-bottom:8px; }
+.solved-row{
+  border-radius:var(--radius); padding:14px 16px; color:#22262b;
+  text-align:center; animation:pop .35s ease;
+}
+.solved-row .cat{
+  font-family:var(--display); font-weight:800; text-transform:uppercase;
+  letter-spacing:.04em; font-size:15px;
+}
+.solved-row .words{ font-weight:600; font-size:14px; margin-top:2px; opacity:.85; }
+
+.lvl1{ background:var(--lvl1); }
+.lvl2{ background:var(--lvl2); }
+.lvl3{ background:var(--lvl3); }
+.lvl4{ background:var(--lvl4); }
+
+.grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.tile{
+  aspect-ratio:1.55/1;
+  border:1px solid var(--tile-edge);
+  background:var(--tile); border-radius:var(--radius);
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:4px; cursor:pointer; user-select:none;
+  font-family:var(--display); font-weight:700;
+  font-size:clamp(11px,3.2vw,16px); letter-spacing:-.01em; color:var(--ink);
+  transition:transform .08s ease, background .12s ease, color .12s ease, border-color .12s ease;
+  box-shadow:var(--shadow);
+}
+.tile:hover{ transform:translateY(-1px); }
+.tile:active{ transform:scale(.96); }
+.tile.selected{ background:var(--select); color:#fff; border-color:var(--select); transform:scale(.96); }
+.tile.shake{ animation:shake .4s ease; }
+
+/* ---------- Liv + kontroller ---------- */
+.lives{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  margin:22px 0 18px; color:var(--ink-soft); font-size:14px; font-weight:600;
+}
+.dots{ display:flex; gap:7px; }
+.dot{ width:13px; height:13px; border-radius:50%; background:var(--select);
+  transition:transform .25s ease, background .25s ease; }
+.dot.spent{ background:var(--line); transform:scale(.8); }
+
+.controls{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+button{
+  font-family:var(--display); font-weight:700; font-size:15px;
+  border-radius:999px; border:1.5px solid var(--ink);
+  background:transparent; color:var(--ink); padding:11px 22px; cursor:pointer;
+  transition:background .12s ease, color .12s ease, opacity .12s ease, transform .08s ease;
+}
+button:hover{ background:var(--ink); color:#fff; }
+button:active{ transform:scale(.97); }
+button:disabled{ opacity:.35; cursor:default; pointer-events:none; }
+button.primary{ background:var(--ink); color:#fff; }
+button.primary:hover{ opacity:.85; }
+button.danger{ border-color:#d05a5a; color:#d05a5a; }
+button.danger:hover{ background:#d05a5a; color:#fff; }
+button.small{ font-size:13px; padding:8px 16px; }
+
+/* ---------- Avisering ---------- */
+.toast{
+  position:fixed; top:24px; left:50%;
+  transform:translateX(-50%) translateY(-20px);
+  background:var(--select); color:#fff; padding:11px 20px; border-radius:999px;
+  font-family:var(--display); font-weight:700; font-size:14px;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease; z-index:20;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+.toast.ok{ background:var(--lvl2); }
+.toast.bad{ background:#d05a5a; }
+
+/* ---------- Slutmodal ---------- */
+.overlay{
+  position:fixed; inset:0; background:rgba(20,24,30,.45);
+  display:none; align-items:center; justify-content:center; padding:20px; z-index:30;
+}
+.overlay.show{ display:flex; }
+.modal{
+  background:var(--panel); border-radius:18px; padding:30px 26px;
+  width:min(420px,100%); text-align:center; box-shadow:0 18px 50px rgba(20,24,30,.25);
+  animation:pop .3s ease;
+}
+.modal h2{ font-family:var(--display); font-weight:800; font-size:26px; margin-bottom:6px; }
+.modal p{ color:var(--ink-soft); margin-bottom:18px; }
+.mini-board{ display:flex; flex-direction:column; gap:6px; margin-bottom:20px; }
+.mini-row{ border-radius:8px; padding:8px; font-size:12px; font-weight:700; color:#22262b; }
+
+/* =========================================================
+   GENERATOR
+   ========================================================= */
+.gen-wrap{ width:min(620px,100%); }
+.gen-intro{ color:var(--ink-soft); font-size:14px; text-align:center; margin-bottom:22px; line-height:1.5; }
+.gen-intro code{ background:var(--line); padding:1px 6px; border-radius:5px; font-size:13px; }
+
+.field{ margin-bottom:16px; }
+.field > label{ display:block; font-family:var(--display); font-weight:700; font-size:14px; margin-bottom:6px; }
+input[type="text"]{
+  font-family:var(--body); font-size:15px; width:100%;
+  border:1.5px solid var(--line); border-radius:10px; padding:11px 13px;
+  background:var(--panel); color:var(--ink);
+}
+input[type="text"]:focus{ outline:none; border-color:var(--lvl3); }
+
+.group-card{
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:14px; padding:16px; margin-bottom:14px;
+  border-left:8px solid var(--line);
+}
+.group-card.g1{ border-left-color:var(--lvl1); }
+.group-card.g2{ border-left-color:var(--lvl2); }
+.group-card.g3{ border-left-color:var(--lvl3); }
+.group-card.g4{ border-left-color:var(--lvl4); }
+.group-head{
+  display:flex; align-items:center; gap:8px; margin-bottom:12px;
+  font-family:var(--display); font-weight:700; font-size:13px;
+  text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);
+}
+.swatch{ width:14px; height:14px; border-radius:4px; }
+.g1 .swatch{ background:var(--lvl1); } .g2 .swatch{ background:var(--lvl2); }
+.g3 .swatch{ background:var(--lvl3); } .g4 .swatch{ background:var(--lvl4); }
+.word-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+
+.gen-actions{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:8px 0 28px; }
+.gen-msg{ text-align:center; font-weight:600; font-size:14px; min-height:20px; margin-bottom:14px; }
+.gen-msg.ok{ color:#3a9b4a; } .gen-msg.bad{ color:#d05a5a; }
+
+.saved-list{ width:min(620px,100%); }
+.saved-list h3{ font-family:var(--display); font-weight:800; font-size:18px; margin-bottom:4px; }
+.saved-sub{ color:var(--ink-soft); font-size:13px; margin-bottom:14px; }
+.saved-item{
+  display:flex; align-items:center; gap:12px; justify-content:space-between;
+  background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:12px 14px; margin-bottom:8px;
+}
+.saved-item .info{ min-width:0; }
+.saved-item .name{ font-family:var(--display); font-weight:700; font-size:15px; }
+.saved-item .cats{ color:var(--ink-soft); font-size:12px; margin-top:2px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.saved-item .row-actions{ display:flex; gap:8px; flex-shrink:0; }
+.empty-note{ color:var(--ink-soft); font-size:14px; text-align:center; padding:18px;
+  border:1.5px dashed var(--line); border-radius:12px; }
+
+.io-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+
+/* ---------- Animationer ---------- */
+@keyframes pop{ 0%{ transform:scale(.94); opacity:0 } 100%{ transform:scale(1); opacity:1 } }
+@keyframes shake{
+  0%,100%{ transform:translateX(0) }
+  20%{ transform:translateX(-6px) } 40%{ transform:translateX(6px) }
+  60%{ transform:translateX(-4px) } 80%{ transform:translateX(4px) }
+}
+@media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+:focus-visible{ outline:3px solid var(--lvl3); outline-offset:2px; }
